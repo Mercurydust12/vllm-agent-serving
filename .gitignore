@@ -1,0 +1,5 @@
+reports/logs/
+reports/*.log
+benchmark/*.parquet
+__pycache__/
+*.pyc

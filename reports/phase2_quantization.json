@@ -1,0 +1,150 @@
+{
+  "vLLM-BF16": {
+    "tag": "vLLM-BF16",
+    "model_path": "/mnt/workspace/models/Qwen2.5-7B-Instruct",
+    "disk_weight_gb": 14.19,
+    "weight_vram_gb": 14.28,
+    "kv_cache_tokens": 87040,
+    "single_stream": {
+      "ttft_ms": 63.16,
+      "tpot_ms": 27.28,
+      "tokens_per_s": 36.47,
+      "out_tokens": 256
+    },
+    "concurrency_8": {
+      "concurrency": 8,
+      "elapsed_s": 7.13,
+      "qps": 1.12,
+      "total_tps": 287.07,
+      "avg_ttft_ms": 72.64,
+      "p99_ttft_ms": 77.8,
+      "avg_tpot_ms": 27.67
+    },
+    "concurrency_16": {
+      "concurrency": 16,
+      "elapsed_s": 7.33,
+      "qps": 2.18,
+      "total_tps": 558.49,
+      "avg_ttft_ms": 88.81,
+      "p99_ttft_ms": 91.9,
+      "avg_tpot_ms": 28.39
+    },
+    "accuracy": {
+      "dataset": "GSM8K",
+      "samples": 50,
+      "correct": 44,
+      "accuracy_pct": 88.0
+    }
+  },
+  "vLLM-GPTQ-Int8": {
+    "tag": "vLLM-GPTQ-Int8",
+    "model_path": "/mnt/workspace/models/Qwen2.5-7B-Instruct-GPTQ-Int8",
+    "disk_weight_gb": 8.25,
+    "weight_vram_gb": 8.33,
+    "kv_cache_tokens": 189440,
+    "single_stream": {
+      "ttft_ms": 48.21,
+      "tpot_ms": 15.18,
+      "tokens_per_s": 65.34,
+      "out_tokens": 256
+    },
+    "concurrency_8": {
+      "concurrency": 8,
+      "elapsed_s": 4.01,
+      "qps": 2.0,
+      "total_tps": 511.06,
+      "avg_ttft_ms": 61.1,
+      "p99_ttft_ms": 65.91,
+      "avg_tpot_ms": 15.46
+    },
+    "concurrency_16": {
+      "concurrency": 16,
+      "elapsed_s": 4.2,
+      "qps": 3.81,
+      "total_tps": 974.19,
+      "avg_ttft_ms": 85.8,
+      "p99_ttft_ms": 89.48,
+      "avg_tpot_ms": 16.14
+    },
+    "accuracy": {
+      "dataset": "GSM8K",
+      "samples": 50,
+      "correct": 44,
+      "accuracy_pct": 88.0
+    }
+  },
+  "vLLM-GPTQ-Int4": {
+    "tag": "vLLM-GPTQ-Int4",
+    "model_path": "/mnt/workspace/models/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "disk_weight_gb": 5.19,
+    "weight_vram_gb": 5.28,
+    "kv_cache_tokens": 244736,
+    "single_stream": {
+      "ttft_ms": 34.89,
+      "tpot_ms": 9.62,
+      "tokens_per_s": 102.87,
+      "out_tokens": 256
+    },
+    "concurrency_8": {
+      "concurrency": 8,
+      "elapsed_s": 2.56,
+      "qps": 3.13,
+      "total_tps": 801.23,
+      "avg_ttft_ms": 45.41,
+      "p99_ttft_ms": 48.56,
+      "avg_tpot_ms": 9.84
+    },
+    "concurrency_16": {
+      "concurrency": 16,
+      "elapsed_s": 2.78,
+      "qps": 5.77,
+      "total_tps": 1475.99,
+      "avg_ttft_ms": 66.4,
+      "p99_ttft_ms": 69.07,
+      "avg_tpot_ms": 10.61
+    },
+    "accuracy": {
+      "dataset": "GSM8K",
+      "samples": 50,
+      "correct": 45,
+      "accuracy_pct": 90.0
+    }
+  },
+  "vLLM-AWQ-Int4": {
+    "tag": "vLLM-AWQ-Int4",
+    "model_path": "/mnt/workspace/models/Qwen2.5-7B-Instruct-AWQ",
+    "disk_weight_gb": 5.19,
+    "weight_vram_gb": 5.28,
+    "kv_cache_tokens": 244736,
+    "single_stream": {
+      "ttft_ms": 35.52,
+      "tpot_ms": 9.7,
+      "tokens_per_s": 102.06,
+      "out_tokens": 256
+    },
+    "concurrency_8": {
+      "concurrency": 8,
+      "elapsed_s": 2.58,
+      "qps": 3.1,
+      "total_tps": 792.89,
+      "avg_ttft_ms": 47.39,
+      "p99_ttft_ms": 50.39,
+      "avg_tpot_ms": 9.93
+    },
+    "concurrency_16": {
+      "concurrency": 16,
+      "elapsed_s": 2.8,
+      "qps": 5.72,
+      "total_tps": 1464.02,
+      "avg_ttft_ms": 68.14,
+      "p99_ttft_ms": 70.45,
+      "avg_tpot_ms": 10.69
+    },
+    "accuracy": {
+      "dataset": "GSM8K",
+      "samples": 50,
+      "correct": 46,
+      "accuracy_pct": 92.0
+    }
+  }
+}
