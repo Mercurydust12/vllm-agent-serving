@@ -15,9 +15,9 @@ def configure_style():
         "font.family": "sans-serif",
         "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
         "font.size": 10,
-        "axes.titlesize": 11.5,
+        "axes.titlesize": 11.0,
         "axes.titleweight": "bold",
-        "axes.labelsize": 10.5,
+        "axes.labelsize": 10.0,
         "axes.edgecolor": "#444444",
         "axes.linewidth": 0.9,
         "xtick.labelsize": 9.5,
@@ -60,8 +60,8 @@ def main():
     t_edge = "#4A5568"
     t_dark = "#2D3748"
 
-    fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.0), dpi=300)
-    plt.subplots_adjust(wspace=0.28, hspace=0.38)
+    fig, axes = plt.subplots(2, 2, figsize=(14.2, 9.2), dpi=300)
+    plt.subplots_adjust(wspace=0.34, hspace=0.40)
     w = 0.34
 
     # (a) Cold vs. Warm Agent TTFT (Log Scale)
@@ -86,10 +86,10 @@ def main():
     ax.set_ylim(80, max(v_vals + s_vals) * 3.8)
     ax.yaxis.set_major_formatter(ScalarFormatter())
     ax.set_yticks([100, 300, 1000, 3000, 10000])
-    ax.set_ylabel("Latency (ms, Log Scale, Lower = Better)", fontweight="bold", color=t_dark)
+    ax.set_ylabel(r"TTFT Latency (ms, log) $\downarrow$", fontweight="bold", color=t_dark)
     ax.set_xticks(x)
     ax.set_xticklabels(metrics_a)
-    ax.set_title("(a) Prefix Reuse Latency: Cold vs. Warm Agent (~2.9K ctx)", pad=10, loc="left", color=t_dark)
+    ax.set_title("(a) Prefix Reuse Latency (~2.9K Context)", pad=10, loc="left", color=t_dark)
     ax.legend(loc="upper right")
 
     for bar, val in zip(b1, v_vals):
@@ -109,10 +109,10 @@ def main():
 
     ymax_b = max(v_tps + s_tps) * 1.38
     ax.set_ylim(0, ymax_b)
-    ax.set_ylabel("Output Throughput (tokens/s, Higher = Better)", fontweight="bold", color=t_dark)
+    ax.set_ylabel(r"Output Throughput (tokens/s) $\uparrow$", fontweight="bold", color=t_dark)
     ax.set_xticks(x)
     ax.set_xticklabels(cats_b)
-    ax.set_title("(b) Agent Workload Throughput & Cache Hit Rate", pad=10, loc="left", color=t_dark)
+    ax.set_title("(b) Agent Throughput & Cache Hit Rate", pad=10, loc="left", color=t_dark)
     ax.legend(loc="upper left")
 
     for idx, (bar, val) in enumerate(zip(b1, v_tps)):
@@ -138,10 +138,10 @@ def main():
 
     ymax_c = max(free_tps + guid_tps) * 1.40
     ax.set_ylim(0, ymax_c)
-    ax.set_ylabel("Output Throughput (tokens/s, Higher = Better)", fontweight="bold", color=t_dark)
+    ax.set_ylabel(r"Output Throughput (tokens/s) $\uparrow$", fontweight="bold", color=t_dark)
     ax.set_xticks(x)
     ax.set_xticklabels(eng_labels)
-    ax.set_title("(c) Constrained JSON Decoding Throughput & Validity (C=16)", pad=10, loc="left", color=t_dark)
+    ax.set_title("(c) Constrained JSON Decoding (C=16)", pad=10, loc="left", color=t_dark)
     ax.legend(loc="upper right")
 
     for bar, val, vp in zip(b1, free_tps, free_val):
@@ -169,10 +169,10 @@ def main():
 
     ymax_d = max(v_itl + s_itl) * 1.36
     ax.set_ylim(0, ymax_d)
-    ax.set_ylabel("Inter-Token Latency (ms, Lower = Better)", fontweight="bold", color=t_dark)
+    ax.set_ylabel(r"Inter-Token Latency (ms) $\downarrow$", fontweight="bold", color=t_dark)
     ax.set_xticks(x)
     ax.set_xticklabels(cats_d)
-    ax.set_title("(d) Decode Stability: Warm Agent ITL Distribution (C=16)", pad=10, loc="left", color=t_dark)
+    ax.set_title("(d) Decode Stability: ITL Tail (C=16)", pad=10, loc="left", color=t_dark)
     ax.legend(loc="upper left")
 
     for bar, val in zip(b1, v_itl):
