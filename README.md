@@ -82,7 +82,7 @@
 ### Phase 6：开环泊松 Goodput 容量规划与阿里云 PAI-EAS 生产交付
 
 #### 6A. 开环泊松到达与严格 SLA Goodput 测绘
-采用真实开环指数分布到达（$\Delta t \sim \text{Exp}(\lambda)$，扫频 $\lambda \in \{1.5, 2.5, 3.5, 4.5, 6.0\}$ QPS），设定交互式 SLA 门槛为 **`TTFT ≤ 500 ms` 且 `TPOT ≤ 35 ms`**：
+采用真实开环指数分布到达($\Delta t \sim \text{Exp}(\lambda)$，扫频 $\lambda \in \{1.5, 2.5, 3.5, 4.5, 6.0\}$ QPS），设定交互式 SLA 门槛为 **`TTFT ≤ 500 ms` 且 `TPOT ≤ 35 ms`**：
 
 | Offered $\lambda$ (QPS) | RR P99 TTFT | PA P99 TTFT | RR SLA 达标率 | PA SLA 达标率 | RR Goodput | PA Goodput |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
