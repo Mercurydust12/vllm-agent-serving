@@ -1,9 +1,9 @@
 # vLLM Agent Serving: Production LLM Inference Optimization, Prefix-Aware Gateway & Cloud Delivery
 
-[![Engine](https://img.shields.io/badge/Engine-vLLM%20V1%20%7C%20SGLang-blue.svg?style=flat-square)](https://github.com/vllm-project/vllm)
-[![Model](https://img.shields.io/badge/Model-Qwen2.5--7B--AWQ-green.svg?style=flat-square)](https://modelscope.cn/)
-[![Gateway](https://img.shields.io/badge/Gateway-FastAPI%20%2B%20HRW-orange.svg?style=flat-square)](https://fastapi.tiangolo.com/)
-[![Hardware](https://img.shields.io/badge/GPU-Single%20NVIDIA%20A10%2024GB-76b900.svg?style=flat-square)](https://www.nvidia.com/)
+[![Engine](https://img.shields.io/badge/Engine-vLLM%20V1%20%7C%20SGLang-blue.svg)](https://github.com/vllm-project/vllm)
+[![Model](https://img.shields.io/badge/Model-Qwen2.5--7B--AWQ-green.svg)](https://modelscope.cn/)
+[![Gateway](https://img.shields.io/badge/Gateway-FastAPI%20%2B%20HRW-orange.svg)](https://fastapi.tiangolo.com/)
+[![Hardware](https://img.shields.io/badge/GPU-Single%20NVIDIA%20A10%2024GB-76b900.svg)](https://www.nvidia.com/)
 
 面向多轮 Agent 与高并发生产场景的**端到端大模型推理性能工程与云原生交付项目**。基于 **Qwen2.5-7B-Instruct (AWQ/GPTQ/BF16)**，在单卡 **NVIDIA A10 (24GB)** 与 **阿里云 PAI-EAS** 环境下，完整贯通「量化三维权衡 → 引擎架构基准 (vLLM V1 vs. SGLang) → KV Cache 抢占排障 → 企业级 Prefix-Aware 智能网关 → 开环泊松 Goodput 容量测绘 → Docker/PAI-EAS 生产部署」六大工程阶段。
 
