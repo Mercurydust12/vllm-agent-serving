@@ -1,0 +1,74 @@
+services:
+  vllm-worker-1:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-worker-1
+    ipc: host
+    volumes:
+      - /mnt/workspace/models/Qwen2.5-7B-Instruct-AWQ:/model:ro
+    environment:
+      - VLLM_USE_MODELSCOPE=False
+    command: >
+      --model /model
+      --served-model-name eval-model
+      --port 8000
+      --max-model-len 8192
+      --gpu-memory-utilization 0.42
+      --max-num-seqs 24
+      --max-num-batched-tokens 512
+      --enable-prefix-caching
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+
+  vllm-worker-2:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-worker-2
+    ipc: host
+    volumes:
+      - /mnt/workspace/models/Qwen2.5-7B-Instruct-AWQ:/model:ro
+    environment:
+      - VLLM_USE_MODELSCOPE=False
+    command: >
+      --model /model
+      --served-model-name eval-model
+      --port 8000
+      --max-model-len 8192
+      --gpu-memory-utilization 0.42
+      --max-num-seqs 24
+      --max-num-batched-tokens 512
+      --enable-prefix-caching
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"] # 多卡生产机改为 ["1"] 即可做到物理双卡隔离
+              capabilities: [gpu]
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: ai-prefix-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - BACKEND_URLS=http://vllm-worker-1:8000,http://vllm-worker-2:8000
+      - ROUTING_STRATEGY=prefix_aware
+      - OVERLOAD_WAITING_THRESHOLD=24
+      - OVERLOAD_KV_THRESHOLD=92.0
+    depends_on:
+      - vllm-worker-1
+      - vllm-worker-2
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: ai-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro

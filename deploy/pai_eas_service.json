@@ -1,0 +1,53 @@
+{
+  "cloud": {
+    "computing": {
+      "instances": [
+        {
+          "type": "ecs.gn7i-c8g1.2xlarge"
+        },
+        {
+          "type": "ecs.gn7i-c16g1.4xlarge"
+        },
+        {
+          "type": "ecs.gn8is.2xlarge"
+        }
+      ]
+    }
+  },
+  "containers": [
+    {
+      "env": [
+        {
+          "name": "VLLM_USE_MODELSCOPE",
+          "value": "True"
+        }
+      ],
+      "image": "eas-registry-vpc.cn-hangzhou.cr.aliyuncs.com/pai-eas/vllm:v0.25.0",
+      "port": 8000,
+      "script": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ \\\n  --served-model-name qwen2.5-7b-awq \\\n  --host 0.0.0.0 \\\n  --port 8000 \\\n  --max-model-len 8192 \\\n  --gpu-memory-utilization 0.85 \\\n  --enable-prefix-caching"
+    }
+  ],
+  "metadata": {
+    "accessibility": "public",
+    "cpu": 8,
+    "disk": 100,
+    "gpu": 1,
+    "instance": 1,
+    "memory": 30000,
+    "name": "mercurydust",
+    "rpc": {
+      "keepalive": 60000
+    },
+    "workspace_id": "740453"
+  },
+  "networking": {
+    "gateway": "default"
+  },
+  "storage": [],
+  "ui_render_labels": {
+    "system_eas_llm_model_config_type": "CustomModel",
+    "system_tokenworks_llm_image_id": "image-6berx7b8779s7wynr0",
+    "system_tokenworks_llm_image_name": "vllm:0.25.0-gpu",
+    "system_tokenworks_llm_image_type": "PAI"
+  }
+}

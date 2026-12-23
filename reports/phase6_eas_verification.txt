@@ -1,0 +1,4 @@
+# Alibaba Cloud PAI-EAS Production Verification (Qwen/Qwen2.5-7B-Instruct-AWQ, vLLM v0.25.0)
+[PAI-EAS Turn 1] HTTP 200 | TTFT=185.7ms | TPOT=7.4ms | Chunks=24
+[PAI-EAS Turn 2] HTTP 200 | TTFT=27.8ms | TPOT=7.5ms | Chunks=22
+[PAI-EAS Turn 3] HTTP 200 | TTFT=39.2ms | TPOT=7.3ms | Chunks=24
