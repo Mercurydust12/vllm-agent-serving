@@ -1,5 +1,23 @@
-reports/logs/
-reports/*.log
-benchmark/*.parquet
+# Python & 虚拟环境
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.venv/
+env_*/
+
+# 运行期过程日志（保留结构化 JSON/CSV/TXT 报告与图表）
+reports/logs/
+reports/*_master.log
+*.log
+
+# 模型权重与缓存
+models/
+*.safetensors
+*.bin
+*.pt
+
+# 系统与编辑器文件
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+*.parquet
