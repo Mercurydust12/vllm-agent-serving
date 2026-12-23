@@ -1,0 +1,189 @@
+{
+  "cluster_config": {
+    "num_workers": 2,
+    "kv_capacity_per_worker": 44032,
+    "kv_capacity_cluster": 88064,
+    "n_tenants": 28
+  },
+  "governance_tests": {
+    "auth_401_passed": true,
+    "auth_status_code": 401,
+    "ratelimit_429_passed": true,
+    "ratelimit_status_sequence": [
+      200,
+      200,
+      200,
+      429,
+      429
+    ],
+    "healthz": {
+      "status": "ok",
+      "healthy_backends": 2,
+      "total_backends": 2
+    },
+    "backends_snapshot": [
+      {
+        "name": "worker-1(8001)",
+        "url": "http://127.0.0.1:8001",
+        "available": true,
+        "healthy": true,
+        "running": 0,
+        "waiting": 0,
+        "kv_cache_pct": 0.0,
+        "consecutive_failures": 0,
+        "routed_requests": 2
+      },
+      {
+        "name": "worker-2(8002)",
+        "url": "http://127.0.0.1:8002",
+        "available": true,
+        "healthy": true,
+        "running": 0,
+        "waiting": 0,
+        "kv_cache_pct": 0.0,
+        "consecutive_failures": 0,
+        "routed_requests": 1
+      }
+    ]
+  },
+  "round_robin": {
+    "strategy": "round_robin",
+    "n_tenants": 28,
+    "n_turns": 4,
+    "avg_prompt_tokens": 2366.0,
+    "working_set_tokens_est": 66248,
+    "total_requests": 112,
+    "total_wall_s": 65.72,
+    "steady_wall_s": 43.3,
+    "steady_output_tps": 155.19,
+    "steady_qps": 1.94,
+    "steady_mean_ttft_ms": 1408.25,
+    "steady_p50_ttft_ms": 1276.45,
+    "steady_p95_ttft_ms": 2894.49,
+    "steady_p99_ttft_ms": 3320.87,
+    "overall_hit_rate_pct": 39.1,
+    "steady_hit_rate_pct": 52.14,
+    "steady_per_worker_cache": [
+      {
+        "worker": "worker-1(8001)",
+        "hit_rate_pct": 46.37,
+        "cached_tokens": 46080,
+        "query_tokens": 99372
+      },
+      {
+        "worker": "worker-2(8002)",
+        "hit_rate_pct": 57.9,
+        "cached_tokens": 57536,
+        "query_tokens": 99372
+      }
+    ],
+    "backend_request_distribution": {
+      "worker-2(8002)": 56,
+      "worker-1(8001)": 56
+    },
+    "per_turn": [
+      {
+        "turn": 1,
+        "mean_ttft_ms": 3501.73,
+        "p95_ttft_ms": 5491.46,
+        "p99_ttft_ms": 5777.0,
+        "wave_tps": 100.01,
+        "wall_s": 22.4
+      },
+      {
+        "turn": 2,
+        "mean_ttft_ms": 1828.66,
+        "p95_ttft_ms": 2975.67,
+        "p99_ttft_ms": 3361.33,
+        "wave_tps": 127.55,
+        "wall_s": 17.56
+      },
+      {
+        "turn": 3,
+        "mean_ttft_ms": 1297.71,
+        "p95_ttft_ms": 2296.76,
+        "p99_ttft_ms": 2320.02,
+        "wave_tps": 159.12,
+        "wall_s": 14.08
+      },
+      {
+        "turn": 4,
+        "mean_ttft_ms": 1098.38,
+        "p95_ttft_ms": 2771.32,
+        "p99_ttft_ms": 3198.53,
+        "wave_tps": 192.06,
+        "wall_s": 11.66
+      }
+    ]
+  },
+  "prefix_aware": {
+    "strategy": "prefix_aware",
+    "n_tenants": 28,
+    "n_turns": 4,
+    "avg_prompt_tokens": 2366.0,
+    "working_set_tokens_est": 66248,
+    "total_requests": 112,
+    "total_wall_s": 46.46,
+    "steady_wall_s": 21.64,
+    "steady_output_tps": 310.56,
+    "steady_qps": 3.88,
+    "steady_mean_ttft_ms": 163.88,
+    "steady_p50_ttft_ms": 159.35,
+    "steady_p95_ttft_ms": 279.48,
+    "steady_p99_ttft_ms": 280.82,
+    "overall_hit_rate_pct": 73.03,
+    "steady_hit_rate_pct": 97.38,
+    "steady_per_worker_cache": [
+      {
+        "worker": "worker-1(8001)",
+        "hit_rate_pct": 97.38,
+        "cached_tokens": 76032,
+        "query_tokens": 78078
+      },
+      {
+        "worker": "worker-2(8002)",
+        "hit_rate_pct": 97.38,
+        "cached_tokens": 117504,
+        "query_tokens": 120666
+      }
+    ],
+    "backend_request_distribution": {
+      "worker-1(8001)": 44,
+      "worker-2(8002)": 68
+    },
+    "per_turn": [
+      {
+        "turn": 1,
+        "mean_ttft_ms": 2816.39,
+        "p95_ttft_ms": 5707.83,
+        "p99_ttft_ms": 6710.51,
+        "wave_tps": 90.31,
+        "wall_s": 24.8
+      },
+      {
+        "turn": 2,
+        "mean_ttft_ms": 155.7,
+        "p95_ttft_ms": 242.52,
+        "p99_ttft_ms": 245.07,
+        "wave_tps": 317.37,
+        "wall_s": 7.06
+      },
+      {
+        "turn": 3,
+        "mean_ttft_ms": 167.93,
+        "p95_ttft_ms": 280.67,
+        "p99_ttft_ms": 280.92,
+        "wave_tps": 304.32,
+        "wall_s": 7.36
+      },
+      {
+        "turn": 4,
+        "mean_ttft_ms": 168.02,
+        "p95_ttft_ms": 272.82,
+        "p99_ttft_ms": 273.83,
+        "wave_tps": 310.31,
+        "wall_s": 7.22
+      }
+    ]
+  }
+}
